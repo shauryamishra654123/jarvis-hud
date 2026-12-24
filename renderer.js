@@ -8,6 +8,7 @@ const settingsBtn = document.getElementById('settingsBtn');
 const settingsPanel = document.getElementById('settingsPanel');
 const apiKeyInput = document.getElementById('apiKeyInput');
 const modelSelect = document.getElementById('modelSelect');
+const customModelInput = document.getElementById('customModelInput');
 const saveSettingsBtn = document.getElementById('saveSettingsBtn');
 
 document.getElementById('minBtn').addEventListener('click', () => window.jarvisAPI.minimize());
@@ -21,19 +22,46 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
+// Show/hide custom model input when "custom" is selected
+function toggleCustomModelInput() {
+  if (modelSelect.value === 'custom') {
+    customModelInput.classList.remove('hidden');
+  } else {
+    customModelInput.classList.add('hidden');
+  }
+}
+
+modelSelect.addEventListener('change', toggleCustomModelInput);
+
 // Load saved settings
 apiKeyInput.value = localStorage.getItem('jarvis_api_key') || '';
-modelSelect.value = localStorage.getItem('jarvis_model') || 'gemini-2.0-flash';
+const savedModel = localStorage.getItem('jarvis_model') || 'gemini-2.0-flash';
+const presetValues = Array.from(modelSelect.options)
+  .map((opt) => opt.value)
+  .filter((v) => v !== 'custom');
+
+if (presetValues.includes(savedModel)) {
+  modelSelect.value = savedModel;
+} else {
+  modelSelect.value = 'custom';
+  customModelInput.value = savedModel;
+}
+toggleCustomModelInput();
 
 settingsBtn.addEventListener('click', () => {
   settingsPanel.classList.toggle('hidden');
 });
 
 saveSettingsBtn.addEventListener('click', () => {
+  const chosenModel =
+    modelSelect.value === 'custom'
+      ? customModelInput.value.trim() || 'gemini-2.0-flash'
+      : modelSelect.value;
+
   localStorage.setItem('jarvis_api_key', apiKeyInput.value.trim());
-  localStorage.setItem('jarvis_model', modelSelect.value);
+  localStorage.setItem('jarvis_model', chosenModel);
   settingsPanel.classList.add('hidden');
-  addMessage('Configuration saved locally.', 'system');
+  addMessage(`Configuration saved locally. Model: ${chosenModel}`, 'system');
 });
 
 function addMessage(text, role) {
