@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.A.R.V.I.S. HUD</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="hud-container">
+    <header class="hud-header">
+      <div class="brand">
+        <span class="pulse-dot"></span>
+        <span class="title">J.A.R.V.I.S. // HUD</span>
+      </div>
+      <div class="window-controls">
+        <button id="settingsBtn" title="API Settings">⚙</button>
+        <button id="minBtn" title="Minimize">─</button>
+        <button id="closeBtn" title="Close">✕</button>
+      </div>
+    </header>
+
+    <div class="status-bar">
+      <span id="clock">00:00:00</span>
+      <span id="statusText">STANDBY</span>
+    </div>
+
+    <div class="orb-wrapper">
+      <div class="orb" id="orb">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="core"></div>
+      </div>
+    </div>
+
+    <div id="settingsPanel" class="settings-panel hidden">
+      <label for="apiKeyInput">Gemini API Key (stored locally)</label>
+      <input type="password" id="apiKeyInput" placeholder="AIza..." />
+      <label for="modelSelect">Model</label>
+      <select id="modelSelect">
+        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+        <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+      </select>
+      <button id="saveSettingsBtn">Save Config</button>
+    </div>
+
+    <main id="chatLog" class="chat-log">
+      <div class="msg system">System online. Press <strong>Ctrl+Shift+Space</strong> anytime to toggle HUD.</div>
+    </main>
+
+    <div class="quick-actions">
+      <button class="chip" data-prompt="Give me a 1-line focus tip for my study session.">Study Tip</button>
+      <button class="chip" data-prompt="Give me a quick 2-line chess opening check for Vienna Gambit.">Chess Check</button>
+      <button class="chip" data-prompt="Summarize what I should check if a Windows app lags.">Perf Check</button>
+    </div>
+
+    <form id="cmdForm" class="cmd-bar">
+      <input type="text" id="cmdInput" placeholder="Enter command..." autocomplete="off" />
+      <button type="submit">SEND</button>
+    </form>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
